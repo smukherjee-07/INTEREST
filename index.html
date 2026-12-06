@@ -1,0 +1,77 @@
+<!DOCTYPE html><html lang="en" data-theme="dark"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>INTEREST. — Make every unit of time count</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Syne:wght@600;800&family=JetBrains+Mono:wght@400;600&family=Manrope:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/styles.css"><link rel="stylesheet" href="css/calculator.css"><link rel="stylesheet" href="css/currency.css"><link rel="stylesheet" href="css/animations.css"></head>
+<body>
+<nav class="nav"><a class="logo" href="#top">INTEREST<i>.</i></a><div><a href="#calc">Calculator</a><a href="#compare">Compare</a><a href="#currencies">Currencies</a><button id="theme" aria-label="Toggle light or dark theme">◐</button></div></nav>
+
+<header class="hero" id="top"><div class="stick">
+ <canvas id="warp" aria-hidden="true"></canvas><div class="grid" id="l-grid"></div><div class="orb" id="l-orb"></div>
+ <div class="curvewrap" id="l-curve"><svg class="curve" viewBox="0 0 1000 500" preserveAspectRatio="xMaxYMax slice" aria-hidden="true">
+  <defs><linearGradient id="fg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3ef0b0" stop-opacity=".25"/><stop offset="1" stop-color="#3ef0b0" stop-opacity="0"/></linearGradient></defs>
+  <path id="garea" d="M0 480 C250 470 450 440 620 340 S880 100 1000 30 V500 H0Z" fill="url(#fg)"/>
+  <path id="gpath" d="M0 480 C250 470 450 440 620 340 S880 100 1000 30" fill="none" stroke="#3ef0b0" stroke-width="3" stroke-linecap="round"/>
+  <circle id="gdot" r="9" fill="#3ef0b0"/></svg></div>
+ <div class="chip c1 float" data-s="260"><small>Principal</small><span id="h-p"></span></div>
+ <div class="chip c2 float" data-s="420"><small>Interest earned</small><span id="h-i"></span></div>
+ <div class="chip c3 float" data-s="140"><small>Projected value</small><span id="h-m"></span></div>
+ <div id="portal"></div><div class="copy" id="l-copy"><p class="eyebrow">Interest &amp; wealth explorer</p>
+  <h1>Your money.<br><em>Your timeline.</em></h1>
+  <p class="lead">Simple or compound. Days, months or years. Watch every unit of time turn into growth — with figures you can trust.</p>
+  <a class="btn" href="#calc">Explore your returns ↓</a></div>
+ <div class="hint" id="l-hint">Scroll to zoom in</div>
+</div></header>
+
+<section class="story wrap"><p class="eyebrow" data-zoom>Make every unit of time count.</p>
+ <h2 data-zoom>Time is the one multiplier<br>you can’t buy.</h2>
+ <div class="trio"><div data-zoom><b id="s5"></b><span>₹10,000 · 7% monthly · 5 years</span></div><div data-zoom><b id="s10"></b><span>…10 years</span></div><div data-zoom><b id="s20"></b><span>…20 years</span></div></div></section>
+
+<section class="wrap" id="calc"><div class="sechead rv"><p class="eyebrow">The calculator</p><h2>Shape the future, live.</h2></div>
+<div class="calc">
+<div class="panel rv" id="inputs">
+ <div class="f"><label for="P">Principal amount</label><div class="row"><input id="P" data-k="P" type="number" min="0" step="any" inputmode="decimal"><div class="seg" data-k="cur" role="group" aria-label="Currency"><button data-v="INR">₹ INR</button><button data-v="USD">$ USD</button><button data-v="EUR">€ EUR</button><button data-v="GBP">£ GBP</button></div></div>
+  <div class="seg small"><button data-preset="10000">10K</button><button data-preset="50000">50K</button><button data-preset="100000">100K</button><button data-preset="1000000">1M</button></div></div>
+ <div class="f"><label for="rate">Interest rate · annual nominal (% p.a.)</label><div class="row"><input id="rate" data-k="rate" type="number" min="0" max="1000" step="0.05" class="w90"><input data-k="rate" type="range" min="0" max="30" step="0.05" aria-label="Rate slider"></div></div>
+ <div class="f"><label>Interest method</label><div class="seg" data-k="mode"><button data-v="simple">Simple</button><button data-v="compound">Compound</button></div></div>
+ <div class="f" data-show="mode=compound"><label>Compounding frequency</label><div class="seg small" data-k="freq"><button data-v="daily">Daily</button><button data-v="weekly">Weekly</button><button data-v="monthly">Monthly</button><button data-v="quarterly">Quarterly</button><button data-v="half">Half-yearly</button><button data-v="yearly">Yearly</button><button data-v="custom">Custom</button></div>
+  <div data-show="freq=custom" class="sub"><label for="customN">Periods per year</label><input id="customN" data-k="customN" type="number" min="1" max="100000" step="1" class="w90"></div></div>
+ <div class="f"><label>Duration</label><div class="dur"><label>Years<input data-k="y" type="number" min="0" step="1"></label><label>Months<input data-k="m" type="number" min="0" step="1"></label><label>Days<input data-k="d" type="number" min="0" step="1"></label></div></div>
+ <div class="f"><label>Interest payout</label><div class="seg" data-k="payout"><button data-v="cumulative">Cumulative</button><button data-v="periodic">Periodic payout</button></div>
+  <div data-show="payout=periodic" class="sub"><label>Paid out every</label><div class="seg small" data-k="payF"><button data-v="monthly">Month</button><button data-v="quarterly">Quarter</button><button data-v="half">6 months</button><button data-v="yearly">Year</button></div></div></div>
+ <div class="row end"><span class="mut">Try:</span><button class="ghost" data-ex="a">₹40K · 6% daily</button><button class="ghost" data-ex="b">₹20K · 7.25% qtr</button><button class="ghost" data-ex="c">₹60K · 6% simple</button><button class="ghost" id="reset">Reset</button></div>
+</div>
+
+<div class="panel res rv" id="results">
+ <p class="eyebrow" id="o-label">Total maturity value</p><div class="big" id="o-mat">0</div><p class="mut" id="o-meta"></p>
+ <div class="metrics"><div><small>Initial principal</small><b id="o-p"></b></div><div><small>Total interest earned</small><b id="o-int" class="ac"></b></div><div><small>Effective annual yield</small><b id="o-eff"></b></div><div><small>Daily average interest</small><b id="o-day"></b></div><div><small>Monthly average interest</small><b id="o-mon"></b></div><div><small>Method</small><b id="o-how"></b></div></div>
+ <p class="note" id="o-pay"></p><p class="warn" id="warn" hidden></p>
+ <div class="seg small" data-k="view"><button data-v="growth">Growth over time</button><button data-v="split">Principal vs interest</button><button data-v="earn">Periodic earnings</button></div>
+ <div class="chartbox"><canvas id="chart" role="img" aria-label="Growth chart"></canvas></div>
+ <div class="row end"><button class="ghost" id="copy">Copy results</button><button class="ghost" id="report">Download report</button><button class="ghost" id="share">Share link</button><button class="ghost" id="addcmp">+ Compare</button></div>
+</div></div>
+
+<details class="panel tl rv" open><summary>Your money, over time.</summary>
+ <div class="row"><div class="seg small" id="tl-unit"><button data-tl="day">Daily</button><button data-tl="month" class="on">Monthly</button><button data-tl="quarter">Quarterly</button><button data-tl="half">Half-yearly</button><button data-tl="year">Yearly</button></div><button class="ghost" id="tl-csv">Export CSV</button></div>
+ <div class="tablewrap"><table><thead id="tl-head"></thead><tbody id="tl-body"></tbody></table></div>
+ <div class="row end"><button class="ghost" id="tl-prev" aria-label="Previous page">←</button><span class="mut" id="tl-page"></span><button class="ghost" id="tl-next" aria-label="Next page">→</button></div>
+</details></section>
+
+<section class="wrap" id="compare"><div class="sechead rv"><p class="eyebrow">Compare scenarios</p><h2>Same money. Different rules.</h2></div>
+ <div class="row rv"><button class="btn sm" id="cmp-add">+ Add / duplicate current setup</button><button class="ghost" id="cmp-ex">Load A / B / C example</button><button class="ghost" id="cmp-clear">Clear</button></div>
+ <div class="cards rv" id="cmp-cards"></div><div class="panel rv"><div class="chartbox"><canvas id="cmp-chart" role="img" aria-label="Scenario comparison chart"></canvas></div></div></section>
+
+<section class="wrap fx" id="currencies"><div class="fxbg" id="fx-sym" aria-hidden="true">₹</div>
+<div class="sechead rv"><p class="eyebrow">World currencies · live rates</p><h2>Every currency.<br>One glide.</h2></div>
+<div class="panel conv rv" id="conv"><div class="cv-row">
+ <div><label for="fx-from">From</label><select id="fx-from"></select><input id="fx-amt" type="number" min="0" step="any" value="1000" aria-label="Amount"></div>
+ <button class="swap" id="fx-swap" aria-label="Swap currencies">⇄</button>
+ <div><label for="fx-to">To</label><select id="fx-to"></select><div class="cv-out" id="fx-out" aria-live="polite">—</div></div></div>
+ <p class="note" id="fx-rate"></p><svg id="fx-spark" viewBox="0 0 300 60" preserveAspectRatio="none" aria-hidden="true"><path fill="none" stroke="var(--ac)" stroke-width="2" vector-effect="non-scaling-stroke"/></svg><p class="fxt" id="fx-trend"></p>
+ <div class="row end"><button class="ghost" id="fx-use">Convert my maturity value</button><button class="ghost" id="fx-refresh">Refresh rates</button></div><p class="mut" id="fx-stamp" style="font-size:.75rem;margin-top:.8rem"></p></div>
+<div class="row rail-tools"><input id="fx-q" type="search" placeholder="Search every currency by code, name or country…" aria-label="Search currencies"><button class="ghost" id="rl-prev" aria-label="Scroll left">←</button><button class="ghost" id="rl-next" aria-label="Scroll right">→</button></div>
+<div class="rail" id="fx-rail" aria-label="Currency gallery — tap a card to convert into it"></div></section>
+<footer class="wrap foot"><p>Estimates only. Calculations use an actual/365 day basis (calendar-aware duration), compounding n× per year, and no intermediate rounding — banks may differ in day-count, rounding, tax and payout rules. Periodic payouts are never compounded. Frontend only; nothing leaves your browser.</p></footer>
+<div id="toast" role="status"></div>
+<script src="assets/chart.umd.js"></script>
+<script src="js/utilities.js"></script><script src="js/finance-engine.js"></script><script src="js/charts.js"></script><script src="js/timeline.js"></script><script src="js/comparison.js"></script><script src="js/currency.js"></script><script src="js/calculator.js"></script><script src="js/app.js"></script>
+</body></html>
