@@ -1,7 +1,7 @@
 IE.Charts=(()=>{const U=IE.U;let ch,key,cc;
 const css=n=>getComputedStyle(document.documentElement).getPropertyValue(n).trim();
 function label(days,t){const d=t*365;return days<=90?'Day '+Math.round(d):days/365<=3?'Mo '+ +(t*12).toFixed(1):'Yr '+ +t.toFixed(1)}
-function opts(cur,stack){return{responsive:true,maintainAspectRatio:false,animation:{duration:450},interaction:{mode:'index',intersect:false},
+function opts(cur,stack){return{responsive:true,maintainAspectRatio:false,...(U.mob()?{devicePixelRatio:Math.min(devicePixelRatio||1,2)}:null),animation:{duration:450},interaction:{mode:'index',intersect:false},
  plugins:{legend:{labels:{color:css('--mut'),boxWidth:10}},tooltip:{callbacks:{label:c=>c.dataset.label+': '+U.fmt(c.parsed.y,cur)}}},
  scales:{x:{stacked:stack,ticks:{color:css('--mut'),maxTicksLimit:8},grid:{color:css('--line')}},y:{stacked:stack,ticks:{color:css('--mut'),callback:v=>U.compact(v,cur)},grid:{color:css('--line')}}}}}
 function gopts(cur,R,S){const o=opts(cur,false),hi=S[S.length-1].total-R.P;o.scales.y.min=Math.max(0,R.P-hi*.8);o.scales.y2={position:'right',grid:{drawOnChartArea:false},ticks:{color:css('--ac2'),callback:v=>U.compact(v,cur)},title:{display:true,text:'Interest',color:css('--ac2')}};return o}

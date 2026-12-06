@@ -31,7 +31,7 @@ async function spark(){const t=++tok,s=$('#fx-spark');s.style.opacity=0;if(from=
   const pts=v.map((y,i)=>[i/(v.length-1)*300,56-(y-lo)/span*50]);const p=s.querySelector('path'),dd='M'+pts.map(q=>q.map(n=>n.toFixed(1)).join(' ')).join('L');
   p.setAttribute('d',dd);const L=p.getTotalLength();p.style.transition='none';p.style.strokeDasharray=L;p.style.strokeDashoffset=L;p.getBoundingClientRect();p.style.transition='stroke-dashoffset 1.2s cubic-bezier(.2,.7,.2,1)';p.style.strokeDashoffset=0;
   $('#fx-trend').textContent=`30-day trend (ECB): ${((v.at(-1)/v[0]-1)*100).toFixed(2)}%`;s.style.opacity=1}catch(e){$('#fx-trend').textContent=''}}
-function tilt(){const rl=$('#fx-rail');if(!rl)return;const c=rl.scrollLeft+rl.clientWidth/2,W=rl.clientWidth;
+function tilt(){if(U.mob()){cards.forEach(el=>{if(el.style.transform||el.style.opacity){el.style.transform='';el.style.opacity=''}});return}const rl=$('#fx-rail');if(!rl)return;const c=rl.scrollLeft+rl.clientWidth/2,W=rl.clientWidth;
  cards.forEach(el=>{if(el.hidden)return;const d=(el.offsetLeft+el.offsetWidth/2-c)/W,a=Math.min(1,Math.abs(d));el.style.transform=`perspective(900px) rotateY(${-d*40}deg) translateZ(${-a*140}px) scale(${1-a*.2})`;el.style.opacity=Math.max(.2,1-a*.7)})}
 function go(c){const el=cards.find(x=>x.dataset.c===c),rl=$('#fx-rail');if(el)rl.scrollTo({left:el.offsetLeft+el.offsetWidth/2-rl.clientWidth/2,behavior:'smooth'})}
 function set(f,t){if(f)from=f;if(t)to=t;$('#fx-from').value=from;$('#fx-to').value=to;update();go(to)}
@@ -42,6 +42,6 @@ function init(){const rl=$('#fx-rail');let q=0;rl.addEventListener('scroll',()=>
  rl.onclick=e=>{const c=e.target.closest('.cc');if(c)set(null,c.dataset.c)};rl.onkeydown=e=>{if(e.key==='Enter'&&e.target.dataset.c)set(null,e.target.dataset.c)};
  $('#fx-q').oninput=e=>{const v=e.target.value.trim().toLowerCase();cards.forEach(c=>c.hidden=!!v&&!(c.dataset.c.toLowerCase().includes(v)||c.textContent.toLowerCase().includes(v)));rl.scrollLeft=0;tilt()};
  $('#rl-prev').onclick=()=>rl.scrollBy({left:-720,behavior:'smooth'});$('#rl-next').onclick=()=>rl.scrollBy({left:720,behavior:'smooth'});
- const cv=$('#conv');cv.addEventListener('pointermove',e=>{const r=cv.getBoundingClientRect();cv.style.transform=`perspective(1200px) rotateX(${-((e.clientY-r.top)/r.height-.5)*5}deg) rotateY(${((e.clientX-r.left)/r.width-.5)*6}deg)`});cv.addEventListener('pointerleave',()=>cv.style.transform='');
+ const cv=$('#conv');if(!U.mob()){cv.addEventListener('pointermove',e=>{const r=cv.getBoundingClientRect();cv.style.transform=`perspective(1200px) rotateX(${-((e.clientY-r.top)/r.height-.5)*5}deg) rotateY(${((e.clientX-r.left)/r.width-.5)*6}deg)`});cv.addEventListener('pointerleave',()=>cv.style.transform='')}
  load();setInterval(load,30*60*1000)}
 return{init}})();
